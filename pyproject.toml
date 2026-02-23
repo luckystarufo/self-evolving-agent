@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "self-evolving-agent"
+version = "0.1.0"
+description = "A self-evolving AI agent that improves its own codebase"
+requires-python = ">=3.11"
+dependencies = [
+    "anthropic>=0.42.0",
+    "pydantic>=2.0",
+    "pydantic-settings>=2.0",
+    "docker>=7.0",
+    "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+]
+
+[tool.setuptools.packages.find]
+include = ["kernel*", "core*", "tools*", "memory*", "config*"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
